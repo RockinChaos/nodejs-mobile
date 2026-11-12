@@ -334,9 +334,12 @@ jobs:
       - name: Prepare release assets and notes
         run: |
           python3 - <<'PY'
+          import json
           import os
           from pathlib import Path
+          import re
           import shutil
+          from urllib.request import urlopen
           import zipfile
 
           release = Path('.build/release')
@@ -350,6 +353,28 @@ jobs:
               shutil.copyfile(packages[0], release / f'nodejs-mobile-{os.environ["RELEASE_TAG"]}-{platform}.zip')
           changes = (release / 'changes.md').read_text().strip() or 'No additional project changes.'
           versions = (release / 'versions.txt').read_text().strip()
+          source = json.loads(Path('node-source.json').read_text())
+          version = source['version']
+          changelog = f'doc/changelogs/CHANGELOG_V{version.split(".")[0]}.md'
+          with urlopen(f'https://raw.githubusercontent.com/nodejs/node/{source["commit"]}/{changelog}', timeout=30) as response:
+              upstream = response.read().decode('utf-8')
+          entry = re.search(
+              rf'^<a id="{re.escape(version)}"></a>\s*\n(.*?)(?=^<a id=|\Z)', upstream, re.M | re.S)
+          if not entry:
+              raise RuntimeError(f'Missing upstream release notes for Node.js {version}.')
+          notable = re.search(
+              r'^### Notable [Cc]hanges[ \t]*\r?\n(.*?)(?=^#{1,3}[ \t]+|\Z)',
+              entry[1], re.M | re.S)
+          upstream = notable[1].strip() if notable else ''
+          # A leading subsection supplies the boundary level; plain notes end at any heading.
+          heading = re.match(r'^(#{4,6})[ \t]+[^\r\n]*(?:\r?\n|\Z)', upstream)
+          level = len(heading[1]) if heading else 6
+          boundary = re.compile(rf'^#{{1,{level}}}[ \t]+', re.M).search(upstream, heading.end() if heading else 0)
+          if boundary:
+              upstream = upstream[:boundary.start()].rstrip()
+          upstream = upstream or 'No notable upstream changes listed for this release.'
+          upstream = upstream.replace('\u2013', '-').replace('\u2014', '-')
+          upstream += f'\n\n[Upstream source](https://github.com/nodejs/node/blob/{source["commit"]}/{changelog}#{version}).'
           introduction = '''This release contains the builds for:
 
           * Android
@@ -363,7 +388,8 @@ jobs:
 
           The packages also include the node header files from this repo.'''
           (release / 'notes.md').write_text(
-              introduction + '\n\n' + changes + '\n\nVersions:\n```json\n' + versions + '\n```\n', encoding='utf-8')
+              introduction + '\n\n#### Source Changes\n\n' + changes + '\n\n#### Upstream Changes\n\n'
+              + upstream + '\n\nVersions:\n```json\n' + versions + '\n```\n', encoding='utf-8')
           PY
       - name: Recheck release status
         id: release
