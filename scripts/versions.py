@@ -76,8 +76,6 @@ def dependency_versions(source, variables):
         headers['merve'] = ('deps/merve/merve.h', 'MERVE_VERSION')
     else:
         headers['cjs_module_lexer'] = ('src/cjs_module_lexer_version.h', 'CJS_MODULE_LEXER_VERSION')
-    if 'node_use_quic' in variables:
-        versions.update(ngtcp2='', nghttp3='')
     if not variables.get('node_shared_builtin_undici_undici_path'):
         headers['undici'] = ('src/undici_version.h', 'UNDICI_VERSION')
     if enabled('node_use_amaro') and not variables.get('node_shared_builtin_amaro_dist_index_path'):
