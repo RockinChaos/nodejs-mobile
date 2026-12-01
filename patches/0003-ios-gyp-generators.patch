@@ -187,31 +187,7 @@ diff --git a/tools/gyp/pylib/gyp/generator/ninja.py b/tools/gyp/pylib/gyp/genera
 index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0a6d72c4e 100644
 --- a/tools/gyp/pylib/gyp/generator/ninja.py
 +++ b/tools/gyp/pylib/gyp/generator/ninja.py
-@@ -42,7 +42,8 @@ generator_default_variables = {
-     # the start of a string, while $| is used for variables that can appear
-     # anywhere in a string.
-     "INTERMEDIATE_DIR": "$!INTERMEDIATE_DIR",
--    "SHARED_INTERMEDIATE_DIR": "$!PRODUCT_DIR/gen",
-+    # nodejs-mobile patch: allow multiple rules to generate the same object (host and target)
-+    "SHARED_INTERMEDIATE_DIR": "$!PRODUCT_DIR/$|OBJ/gen",
-     "PRODUCT_DIR": "$!PRODUCT_DIR",
-     "CONFIGURATION_NAME": "$|CONFIGURATION_NAME",
-     # Special variables that may be used by gyp 'rule' targets.
-@@ -283,6 +284,13 @@ class NinjaWriter:
-         CONFIGURATION_NAME = "$|CONFIGURATION_NAME"
-         path = path.replace(CONFIGURATION_NAME, self.config_name)
- 
-+        # nodejs-mobile patch: allow multiple rules to generate the same object (host and target)
-+        obj = "obj"
-+        if self.toolset != "target":
-+            obj += "." + self.toolset
-+
-+        path = path.replace("$|OBJ", obj)
-+
-         return path
- 
-     def ExpandRuleVariables(self, path, root, dirname, source, ext, name):
-@@ -301,7 +309,8 @@ class NinjaWriter:
+@@ -301,7 +301,8 @@ class NinjaWriter:
  
          See the above discourse on path conversions."""
          if env:
@@ -221,7 +197,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
                  path = gyp.xcode_emulation.ExpandEnvVars(path, env)
              elif self.flavor == "win":
                  path = gyp.msvs_emulation.ExpandMacros(path, env)
-@@ -393,7 +402,8 @@ class NinjaWriter:
+@@ -393,7 +394,8 @@ class NinjaWriter:
  
          self.is_mac_bundle = gyp.xcode_emulation.IsMacBundle(self.flavor, spec)
          self.xcode_settings = self.msvs_settings = None
@@ -231,7 +207,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              self.xcode_settings = gyp.xcode_emulation.XcodeSettings(spec)
              mac_toolchain_dir = generator_flags.get("mac_toolchain_dir", None)
              if mac_toolchain_dir:
-@@ -409,7 +419,8 @@ class NinjaWriter:
+@@ -409,7 +411,8 @@ class NinjaWriter:
              self.ninja.variable("cxx_host", "$cl_" + arch)
              self.ninja.variable("asm", "$ml_" + arch)
  
@@ -241,7 +217,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              self.archs = self.xcode_settings.GetActiveArchs(config_name)
              if len(self.archs) > 1:
                  self.arch_subninjas = {
-@@ -476,7 +487,8 @@ class NinjaWriter:
+@@ -476,7 +479,8 @@ class NinjaWriter:
              print('spec.get("sources"): ', str(spec.get("sources")))
              raise
          if sources:
@@ -251,7 +227,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
                  # Write subninja file containing compile and link commands scoped to
                  # a single arch if a fat binary is being built.
                  for arch in self.archs:
-@@ -512,14 +524,16 @@ class NinjaWriter:
+@@ -512,14 +516,16 @@ class NinjaWriter:
              # Some actions/rules output 'sources' that are already object files.
              obj_outputs = [f for f in sources if f.endswith(self.obj_ext)]
              if obj_outputs:
@@ -270,7 +246,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              link_deps = collections.defaultdict(list)
  
          compile_deps = self.target.actions_stamp or actions_depends
-@@ -1026,7 +1040,8 @@ class NinjaWriter:
+@@ -1026,7 +1032,8 @@ class NinjaWriter:
              self.ninja.variable("nm", "$nm_host")
              self.ninja.variable("readelf", "$readelf_host")
  
@@ -280,7 +256,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              return self.WriteSourcesForArch(
                  self.ninja,
                  config_name,
-@@ -1065,7 +1080,8 @@ class NinjaWriter:
+@@ -1065,7 +1072,8 @@ class NinjaWriter:
          """Write build rules to compile all of |sources|."""
  
          extra_defines = []
@@ -290,7 +266,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              cflags = self.xcode_settings.GetCflags(config_name, arch=arch)
              cflags_c = self.xcode_settings.GetCflagsC(config_name)
              cflags_cc = self.xcode_settings.GetCflagsCC(config_name)
-@@ -1173,7 +1189,8 @@ class NinjaWriter:
+@@ -1173,7 +1181,8 @@ class NinjaWriter:
              )
  
          pch_commands = precompiled_header.GetPchBuildCommands(arch)
@@ -300,7 +276,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              # Most targets use no precompiled headers, so only write these if needed.
              for ext, var in [
                  ("c", "cflags_pch_c"),
-@@ -1194,7 +1211,8 @@ class NinjaWriter:
+@@ -1194,7 +1203,8 @@ class NinjaWriter:
          self.WriteVariableList(
              ninja_file, "cflags_cc", map(self.ExpandSpecial, cflags_cc)
          )
@@ -310,7 +286,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              self.WriteVariableList(
                  ninja_file, "cflags_objc", map(self.ExpandSpecial, cflags_objc)
              )
-@@ -1225,9 +1243,11 @@ class NinjaWriter:
+@@ -1225,9 +1235,11 @@ class NinjaWriter:
                  # Add the _asm suffix as msvs is capable of handling .cc and
                  # .asm files of the same name without collision.
                  obj_ext = "_asm.obj"
@@ -324,7 +300,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
                  command = "objcxx"
                  self.target.uses_cpp = True
              elif self.flavor == "win" and ext == "rc":
-@@ -1318,8 +1338,9 @@ class NinjaWriter:
+@@ -1318,8 +1330,9 @@ class NinjaWriter:
              )
  
      def WriteLink(self, spec, config_name, config, link_deps, compile_deps):
@@ -336,7 +312,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              return self.WriteLinkForArch(
                  self.ninja, spec, config_name, config, link_deps, compile_deps
              )
-@@ -1435,7 +1456,8 @@ class NinjaWriter:
+@@ -1435,7 +1448,8 @@ class NinjaWriter:
          elif self.toolset == "host":
              env_ldflags = os.environ.get("LDFLAGS_host", "").split()
  
@@ -346,7 +322,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              ldflags = self.xcode_settings.GetLdflags(
                  config_name,
                  self.ExpandSpecial(generator_default_variables["PRODUCT_DIR"]),
-@@ -1507,7 +1529,8 @@ class NinjaWriter:
+@@ -1507,7 +1521,8 @@ class NinjaWriter:
          libraries = gyp.common.uniquer(
              map(self.ExpandSpecial, spec.get("libraries", []))
          )
@@ -356,7 +332,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              libraries = self.xcode_settings.AdjustLibraries(libraries, config_name)
          elif self.flavor == "win":
              libraries = self.msvs_settings.AdjustLibraries(libraries)
-@@ -1614,7 +1637,8 @@ class NinjaWriter:
+@@ -1614,7 +1629,8 @@ class NinjaWriter:
                      )
                      variables.append(("libflags", libflags))
  
@@ -366,7 +342,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
                      self.AppendPostbuildVariable(
                          variables, spec, self.target.binary, self.target.binary
                      )
-@@ -1863,7 +1887,7 @@ class NinjaWriter:
+@@ -1863,7 +1879,7 @@ class NinjaWriter:
  
          if (
              arch is None
@@ -375,7 +351,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              and type
              in ("static_library", "executable", "shared_library", "loadable_module")
          ):
-@@ -1878,7 +1902,7 @@ class NinjaWriter:
+@@ -1878,7 +1894,7 @@ class NinjaWriter:
          # Some products go into the output root, libraries go into shared library
          # dir, and everything else goes into the normal place.
          type_in_output_root = ["executable", "loadable_module"]
@@ -384,7 +360,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              type_in_output_root += ["shared_library", "static_library"]
          elif self.flavor == "win" and self.toolset == "target":
              type_in_output_root += ["shared_library"]
-@@ -1924,7 +1948,8 @@ class NinjaWriter:
+@@ -1924,7 +1940,8 @@ class NinjaWriter:
              description = self.msvs_settings.ConvertVSMacros(
                  description, config=self.config_name
              )
@@ -394,7 +370,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              # |env| is an empty list on non-mac.
              args = [gyp.xcode_emulation.ExpandEnvVars(arg, env) for arg in args]
              description = gyp.xcode_emulation.ExpandEnvVars(description, env)
-@@ -1996,8 +2021,9 @@ def CalculateVariables(default_variables, params):
+@@ -1996,8 +2013,9 @@ def CalculateVariables(default_variables, params):
      global generator_additional_non_configuration_keys
      global generator_additional_path_sections
      flavor = gyp.common.GetFlavor(params)
@@ -406,7 +382,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
          default_variables.setdefault("SHARED_LIB_SUFFIX", ".dylib")
          default_variables.setdefault(
              "SHARED_LIB_DIR", generator_default_variables["PRODUCT_DIR"]
-@@ -2361,7 +2387,8 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
+@@ -2361,7 +2379,8 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
          master_ninja.variable("ld", CommandWithWrapper("LINK", wrappers, ld))
          master_ninja.variable("ldxx", CommandWithWrapper("LINK", wrappers, ldxx))
          master_ninja.variable("ar", GetEnvironFallback(["AR_target", "AR"], ar))
@@ -416,7 +392,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
              # Mac does not use readelf/nm for .TOC generation, so avoiding polluting
              # the master ninja with extra unused variables.
              master_ninja.variable("nm", GetEnvironFallback(["NM_target", "NM"], nm))
-@@ -2529,7 +2556,7 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
+@@ -2529,7 +2548,7 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
                  "solink": "$ld -shared $ldflags -o $lib -Wl,-soname=$soname %(suffix)s",
                  "extract_toc": (
                      "{ $readelf -d $lib | grep SONAME ; "
@@ -425,7 +401,7 @@ index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0
                  ),
              }
          )
-@@ -2807,7 +2834,8 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
+@@ -2807,7 +2826,8 @@ def GenerateOutputForConfig(target_list, target_dicts, data, params, config_name
          )
  
          spec = target_dicts[qualified_target]
