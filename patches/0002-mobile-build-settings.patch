@@ -11,19 +11,19 @@ Source: nodejs-mobile/nodejs-mobile@255f34b13e03e36e91b8dbc879947db50d72027d
 Source: nodejs-mobile/nodejs-mobile@474a13a70da73d3e65bda17cd83cad7403e80ed4
 
 diff --git a/common.gypi b/common.gypi
-index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd0f5668d9 100644
+index b772d9292fffd035b5eaaafc1e5d5514f96f6546..f26df11c3701743dbc8c9383534021a8bd46f012 100644
 --- a/common.gypi
 +++ b/common.gypi
-@@ -42,7 +42,7 @@
+@@ -43,7 +43,7 @@
  
      # Reset this number to 0 on major V8 upgrades.
      # Increment by one for each non-official patch applied to deps/v8.
--    'v8_embedder_string': '-node.63',
-+    'v8_embedder_string': '-node.63-mobile.0',
+-    'v8_embedder_string': '-node.66',
++    'v8_embedder_string': '-node.66-mobile.0',
  
      ##### V8 defaults for Node.js #####
  
-@@ -115,7 +115,7 @@
+@@ -116,7 +116,7 @@
          'obj_dir%': '<(PRODUCT_DIR)/obj.target',
          'v8_base': '<(PRODUCT_DIR)/obj.target/tools/v8_gypfiles/libv8_snapshot.a',
        }],
@@ -32,7 +32,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'obj_dir%': '<(PRODUCT_DIR)/obj.target',
          'v8_base': '<(PRODUCT_DIR)/libv8_snapshot.a',
        }],
-@@ -234,7 +234,7 @@
+@@ -236,7 +236,7 @@
              # increase performance, number from experimentation
              'cflags': [ '-qINLINE=::150:100000' ]
            }],
@@ -41,7 +41,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
              # -fno-omit-frame-pointer is necessary for the --perf_basic_prof
              # flag to work correctly. perf(1) gets confused about JS stack
              # frames otherwise, even with --call-graph dwarf.
-@@ -312,7 +312,7 @@
+@@ -342,7 +342,7 @@
              ],
            },],
            ['OS == "android"', {
@@ -50,7 +50,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
              'ldflags': [ '-fPIC' ]
            }],
            ['clang==1', {
-@@ -441,6 +441,30 @@
+@@ -471,6 +471,30 @@
      'msvs_cygwin_shell': 0, # prevent actions from trying to use cygwin
  
      'conditions': [
@@ -81,7 +81,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
        [ 'configuring_node', {
          'msvs_configuration_attributes': {
            'OutputDirectory': '<(DEPTH)/out/$(Configuration)/',
-@@ -453,7 +477,7 @@
+@@ -483,7 +507,7 @@
        [ 'target_arch=="arm64"', {
          'msvs_configuration_platform': 'arm64',
        }],
@@ -90,7 +90,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'cflags+': [
            '-fno-omit-frame-pointer',
            '-fsanitize=address',
-@@ -463,7 +487,7 @@
+@@ -493,7 +517,7 @@
          'cflags!': [ '-fomit-frame-pointer' ],
          'ldflags': [ '-fsanitize=address' ],
        }],
@@ -99,7 +99,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -481,7 +505,7 @@
+@@ -511,7 +535,7 @@
            }],
          ],
        }],
@@ -108,7 +108,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'cflags+': [
            '-fno-omit-frame-pointer',
            '-fsanitize=undefined',
-@@ -490,7 +514,7 @@
+@@ -520,7 +544,7 @@
          'cflags!': [ '-fno-omit-frame-pointer' ],
          'ldflags': [ '-fsanitize=undefined' ],
        }],
@@ -117,7 +117,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -601,11 +625,13 @@
+@@ -631,11 +655,13 @@
            }],
            ['_toolset=="host"', {
              'conditions': [
@@ -133,7 +133,7 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
                  'cflags': [ '-m64' ],
                  'ldflags': [ '-m64' ],
                }],
-@@ -773,6 +799,96 @@
+@@ -803,6 +829,96 @@
            }],
          ],
        }],
@@ -231,10 +231,10 @@ index 685e03628195666dd74b53932f99562a33556a43..e27c49bd52f386aeec0d8daf12be8bdd
          'ldflags': [
            '-Wl,--export-dynamic',
 diff --git a/node.gyp b/node.gyp
-index 62c748b130c7ddec9e429d48925e79d5a395bd73..01d82a5cda9b6226941e08d26afaf3985a38cc98 100644
+index 930a567938cc2c0edbeffacb075d31c80a0f7263..817c76c52da18776a2bd7745fc4218c758c8675f 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -1581,7 +1581,7 @@
+@@ -1577,7 +1577,7 @@
          [ 'node_shared_libuv=="false"', {
            'dependencies': [ 'deps/uv/uv.gyp:libuv#host' ],
          }],
@@ -244,7 +244,7 @@ index 62c748b130c7ddec9e429d48925e79d5a395bd73..01d82a5cda9b6226941e08d26afaf398
          }],
          [ 'debug_node=="true"', {
 diff --git a/node.gypi b/node.gypi
-index 6587270c9e52f3705d67961768004bd72193a1f2..ffce5184cd6c24e6c88096ff424547e83734e39f 100644
+index 18bdeeb46794a7d52dab526eb48792bbf4c4e0d1..06ecab982fa92b56be470ab5660aa8a6937f8661 100644
 --- a/node.gypi
 +++ b/node.gypi
 @@ -264,6 +264,11 @@
@@ -287,9 +287,9 @@ index 6587270c9e52f3705d67961768004bd72193a1f2..ffce5184cd6c24e6c88096ff424547e8
              # -force_load or --whole-archive are not applicable for
              # the static library
              [ 'force_load=="true"', {
-@@ -461,5 +470,10 @@
-     }, {
-       'defines': [ 'HAVE_QUIC=0' ]
+@@ -458,5 +467,10 @@
+         }],
+       ],
      }],
 +    [ 'OS=="android" or OS=="ios"', {
 +      'defines': [

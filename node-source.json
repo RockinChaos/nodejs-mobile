@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/nodejs/node.git",
-  "version": "24.22.3",
-  "tag": "v24.22.3",
-  "commit": "e63cab040c09d43ceef8cb35508c40044614e906",
-  "tree": "698c75a828b0880737a95814de8129ed212a5326"
+  "version": "24.23.0",
+  "tag": "v24.23.0",
+  "commit": "77ab945455a12bfcef0b1dc6c4a0b1dc6c76cee5",
+  "tree": "8eda7fd29876d9141691509b25ff6e478c6e3c60"
 }
