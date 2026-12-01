@@ -1,18 +1,15 @@
 # Node.js for Mobile Apps
 
-This is a *fork* of the [main repository](https://github.com/nodejs-mobile/nodejs-mobile) for *Node.js for Mobile Apps*, a toolkit for integrating Node.js into mobile applications.
+A toolkit for integrating Node.js into Android and iOS applications.
+
+This is a continuation of [nodejs-mobile](https://github.com/nodejs-mobile/nodejs-mobile), maintained to provide current updates for all active Node.js branches.
 
 ## Resources for Newcomers
 
 * [Frequently Asked Questions](./FAQ.md)
-* [Issues and questions](https://github.com/RockinChaos/nodejs-mobile/issues/new/choose)
-* [(Old) Website](https://code.janeasystems.com/nodejs-mobile)
+* [Issues and Questions](https://github.com/RockinChaos/nodejs-mobile/issues)
 
-The core library is built from the official Node.js source pinned in `node/`, with the ordered mobile patches in `patches/series`. Mobile-owned source lives in `src/` and `tools/`. If you are looking for the *source code* for the plugins, you can find it at:
-
-* [React Native plugin source repo](https://github.com/nodejs-mobile/nodejs-mobile-react-native)
-* [Cordova plugin source repo](https://github.com/nodejs-mobile/nodejs-mobile-cordova)
-
+This repository contains the core library only. It is built from the official Node.js source pinned in `node/`, with the ordered mobile patches in `patches/series`. Mobile-owned source lives in `src/` and `tools/`.
 
 ## Project Goals
 
@@ -20,21 +17,29 @@ The core library is built from the official Node.js source pinned in `node/`, wi
 1. To investigate which features need to be added to Node.js in order to make it a useful tool for mobile app development.
 1. To diverge as little as possible from nodejs/node, while fulfilling goals (1) and (2).
 
+> [!NOTE]
+> Node.js for Mobile Apps is not endorsed by or affiliated with the OpenJS Foundation.
+
 ## Download
 
-See this fork's [releases page](https://github.com/RockinChaos/nodejs-mobile/releases) for published releases. For CI builds, download the `nodejs-mobile-android` or `nodejs-mobile-ios` artifact from a successful [Build workflow run](https://github.com/RockinChaos/nodejs-mobile/actions/workflows/build-mobile.yml). For historical binaries, see the [original project's releases](https://github.com/nodejs-mobile/nodejs-mobile/releases).
+See the [releases page](https://github.com/RockinChaos/nodejs-mobile/releases) for published releases. For CI builds, download the `nodejs-mobile-android` or `nodejs-mobile-ios` artifact from a successful [Build workflow run](https://github.com/RockinChaos/nodejs-mobile/actions/workflows/build-mobile.yml). For historical binaries, see the [original project's releases](https://github.com/nodejs-mobile/nodejs-mobile/releases).
 
-The combined Android package contains `bin/<ABI>/libnode.so`; the iOS package contains `NodeMobile.xcframework`. Both include public headers under `include/node`, upstream notices in `LICENSE`, the [project license](LICENSE) in `LICENSE-nodejs-mobile`, and source metadata in `build-info.json`.
+Each package contains:
+
+* Android: `bin/<ABI>/libnode.so`
+* iOS: `NodeMobile.xcframework`
+* Public headers under `include/node`
+* `LICENSE` (upstream notices), `LICENSE-nodejs-mobile` (this project's license) and `build-info.json` (source metadata)
 
 ## Documentation
 
-The [build](BUILDING.md), [testing](TESTING.md), [contribution](CONTRIBUTING.md) and [release](RELEASING.md) guides cover this fork's workflows.
+The [build](BUILDING.md), [testing](TESTING.md), [contribution](CONTRIBUTING.md) and [release](RELEASING.md) guides cover this project's workflows.
 
 Original project documentation and sample code are available on the [old project website](https://code.janeasystems.com/nodejs-mobile) and in the [samples repository](https://github.com/janeasystems/nodejs-mobile-samples/).
 
 ## Versioning
 
-The mobile version follows the upstream Node.js release with an additional mobile revision.
+The mobile version follows the upstream Node.js release with an additional mobile revision. It does **not** follow SemVer.
 
 The upstream version, release tag, commit and reconstructed source tree are recorded in [node-source.json](node-source.json). `process.version` reports the upstream version, and `process.versions.mobile` reports `<upstream-version>-<mobile-revision>`. The mobile revision is defined in [src/node_mobile_version.h](src/node_mobile_version.h).
 
@@ -73,7 +78,7 @@ Android architectures are `arm`, `arm64` and `x64`. iOS targets are `arm64`, `ar
 
 See [Build Android](BUILDING.md#build-android) and [Build iOS](BUILDING.md#build-ios) for all targets and package assembly. The [Build workflow](https://github.com/RockinChaos/nodejs-mobile/actions/workflows/build-mobile.yml) verifies source reconstruction, builds the platform matrix, and uploads the combined packages and a standalone `versions.txt`.
 
-## Running tests
+## Running Tests
 
 With the submodule initialized, prepare a fresh source directory and run the checks:
 
@@ -83,10 +88,6 @@ python3 scripts/verify.py --source .build/check --unit-tests
 ```
 
 These checks validate source reconstruction and run upstream GYP unit tests. Native builds additionally check addon exports and Android ELF architecture/page alignment. Automated mobile runtime tests are not yet configured; see [TESTING.md](TESTING.md) for coverage and manual validation. iOS runs V8 without JIT and retains the WebAssembly-dependent `fetch` limitation.
-
-## Reporting issues
-
-Use this fork's [issue templates](https://github.com/RockinChaos/nodejs-mobile/issues/new/choose) for runtime bugs, build failures, feature requests and questions. Include the release or commit, target platform and steps needed to reproduce the problem. If a plugin is involved, include its name and version.
 
 ## Contributing
 
