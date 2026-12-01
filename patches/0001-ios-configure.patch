@@ -2,7 +2,7 @@ Source: nodejs-mobile/nodejs-mobile@38bcb111d024fd1feaa059947d074e6848415c7e
 Source: nodejs-mobile/nodejs-mobile@7e9640139ac7e3eb92dd4cd60a731b428d531bd7
 
 diff --git a/configure.py b/configure.py
-index a3769ff2d8798341046935bf1dd1b2783d514a0f..9c0731d38bc762072c1c572592b8538b59cc5389 100755
+index ecd325186ac7932d95ca7407366483be20146f29..d1077b69a9b2a1efbff1a4228b1f10465ae9a66e 100755
 --- a/configure.py
 +++ b/configure.py
 @@ -1304,6 +1304,11 @@ parser.add_argument('-C',
@@ -17,7 +17,7 @@ index a3769ff2d8798341046935bf1dd1b2783d514a0f..9c0731d38bc762072c1c572592b8538b
  parser.add_argument('--clang-cl',
      action='store',
      dest='clang_cl',
-@@ -1901,6 +1906,9 @@ def configure_node_cctest_sources(o):
+@@ -1950,6 +1955,9 @@ def configure_node_cctest_sources(o):
      SearchFiles('test/cctest', 'h')
 
  def configure_node(o):
@@ -27,7 +27,7 @@ index a3769ff2d8798341046935bf1dd1b2783d514a0f..9c0731d38bc762072c1c572592b8538b
    if options.dest_os == 'android':
      o['variables']['OS'] = 'android'
    o['variables']['node_enable_experimentals'] = b(options.enable_all_experimentals)
-@@ -1946,6 +1954,17 @@ def configure_node(o):
+@@ -1995,6 +2003,17 @@ def configure_node(o):
    if flavor == 'mac' and target_arch == 'x64':
      o['variables']['cargo_rust_target'] = 'x86_64-apple-darwin'
 
@@ -45,3 +45,17 @@ index a3769ff2d8798341046935bf1dd1b2783d514a0f..9c0731d38bc762072c1c572592b8538b
    # Allow overriding the compiler - needed by embedders.
    if options.use_clang:
      o['variables']['clang'] = 1
+@@ -2010,8 +2029,12 @@ def configure_node(o):
+   if (flavor != 'win' and cross_compiling and
+       not options.v8_disable_temporal_support and not options.shared_temporal_capi):
+     # Only bundled Temporal cross builds need explicit per-toolset Rust targets.
++    # The Android ARM GYP host toolset uses -m32 on x64.
++    rust_host_arch = host_arch
++    if flavor == 'android' and host_arch == 'x64' and target_arch == 'arm':
++      rust_host_arch = 'ia32'
+     rust_host_target, rust_target, problem = get_rust_cross_targets(
+-        host_arch, o['variables']['cargo_rust_target'])
++        rust_host_arch, o['variables']['cargo_rust_target'])
+     if problem:
+       # Like a missing Rust toolchain, this is only fatal when Temporal support
+       # was explicitly requested.

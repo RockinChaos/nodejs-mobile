@@ -31,10 +31,10 @@ index 3676848df8a4c3c56d1e54e0ccc79f71243b2e13..61af0a4044134e03527e297012ce4cdc
      'configurations': {
        'Debug': {
 diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff16618fded41e 100644
+index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a56566bcf224 100644
 --- a/tools/v8_gypfiles/v8.gyp
 +++ b/tools/v8_gypfiles/v8.gyp
-@@ -1268,7 +1268,7 @@
+@@ -1270,7 +1270,7 @@
            'conditions': [
              ['v8_enable_webassembly==1', {
                'conditions': [
@@ -43,7 +43,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
                    'sources': [
                      '<(V8_ROOT)/src/trap-handler/handler-inside-posix.cc',
                      '<(V8_ROOT)/src/trap-handler/handler-outside-posix.cc',
-@@ -1411,7 +1411,7 @@
+@@ -1413,7 +1413,7 @@
          # Platforms that don't have Compare-And-Swap (CAS) support need to link atomic library
          # to implement atomic memory access.
          # Clang needs it for some atomic operations (https://clang.llvm.org/docs/Toolchain.html#atomics-library).
@@ -52,7 +52,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
            'link_settings': {
              'libraries': ['-latomic', ],
            },
-@@ -1565,6 +1565,8 @@
+@@ -1567,6 +1567,8 @@
              '<(V8_ROOT)/src/base/platform/platform-posix.h',
              '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
              '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
@@ -61,7 +61,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
            ],
            'link_settings': {
              'target_conditions': [
-@@ -1577,9 +1579,18 @@
+@@ -1579,9 +1581,18 @@
            },
            'target_conditions': [
              ['_toolset=="host"', {
@@ -83,7 +83,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
                ],
              }, {
                'sources': [
-@@ -2188,12 +2199,14 @@
+@@ -2190,12 +2201,14 @@
              ],
            }, { # 'OS!="win"'
              'conditions': [
@@ -100,7 +100,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
                  'sources': [
                    '<(V8_ROOT)/src/heap/base/asm/ia32/push_registers_asm.cc',
                  ],
-@@ -2411,6 +2424,46 @@
+@@ -2413,6 +2426,46 @@
        },
      },  # postmortem-metadata
  
@@ -147,7 +147,7 @@ index fd8394b3708e03469907cd5e6937f64a6679e4e4..2ecb607658a9cfc334261012fcff1661
      {
        'target_name': 'v8_zlib',
        'type': 'static_library',
-@@ -2425,6 +2478,10 @@
+@@ -2427,6 +2480,10 @@
              }]
            ]
          }],

@@ -252,7 +252,8 @@ def build_ios(args):
          *sorted(target.rsplit(':', 1)[1].removesuffix('#target') for target in targets)], env=env)
     archives = sorted(build_dir.glob('*.a'))
     if variables.get('v8_enable_temporal_support'):
-        rust_library = build_dir / 'obj/gen' / variables['cargo_rust_target'] / 'release/libnode_crates.a'
+        rust_library = (build_dir / 'obj/gen/cargo/target' / variables['cargo_rust_target_target'] /
+                        'release/libnode_crates.a')
         if not rust_library.is_file():
             raise RuntimeError('The iOS build did not produce the Temporal Rust library.')
         archives.append(rust_library)

@@ -13,5 +13,4 @@
 0013-android-logcat.patch
 0014-worker-environment.patch
 0015-ios-libffi.patch
-0016-mobile-temporal.patch
 0017-simdutf-host-atomics.patch

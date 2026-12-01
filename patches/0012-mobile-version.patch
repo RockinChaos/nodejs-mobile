@@ -52,7 +52,7 @@ index 57043a0356ca763869e207a054a3599a107f2abe..cf41ce6b78770ae407c270b8eee8ebed
    NODE_VERSIONS_KEY_LIBFFI(V)                                                  \
    NODE_VERSIONS_KEY_LIEF(V)
 diff --git a/test/parallel/test-process-versions.js b/test/parallel/test-process-versions.js
-index 420625b01f5989549b71abd469a4970ca188728e..67e8169f1e6a9eb8348e3e710a9e036d65eba7a3 100644
+index 98b20b072dd69648e074a3b5f3d3bda2c9eb98aa..2043eb58897d6c8cfbfbcc17882c31f7825441cd 100644
 --- a/test/parallel/test-process-versions.js
 +++ b/test/parallel/test-process-versions.js
 @@ -27,6 +27,11 @@ const expected_keys = [
@@ -66,4 +66,4 @@ index 420625b01f5989549b71abd469a4970ca188728e..67e8169f1e6a9eb8348e3e710a9e036d
 +}
  
  const hasUndici = process.config.variables.node_builtin_shareable_builtins.includes('deps/undici/undici.js');
- const hasAmaro = process.config.variables.node_builtin_shareable_builtins.includes('deps/amaro/dist/index.js');
+ const hasAmaro = process.config.variables.node_builtin_shareable_builtins.includes('deps/amaro/dist/internal.js');
