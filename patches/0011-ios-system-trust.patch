@@ -1,10 +1,10 @@
 Source: nodejs-mobile/nodejs-mobile@b462916d69de0ac20c369ec569d1982ca212159f
 
 diff --git a/src/crypto/crypto_context.cc b/src/crypto/crypto_context.cc
-index df6e9440e518f69e68d254cf0fb0091f8e880bbf..258be5302be2911fe5d2cacd587e8791954358dd 100644
+index ceab589fbb061cc98ac9befdcd46ef7c0e9c027d..03add3ec6dc66d8a58d3215be12f8fba33020e4e 100644
 --- a/src/crypto/crypto_context.cc
 +++ b/src/crypto/crypto_context.cc
-@@ -312,6 +312,8 @@ bool isSelfIssued(X509* cert) {
+@@ -327,6 +327,8 @@ bool isSelfIssued(X509* cert) {
  #ifdef __APPLE__
  TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
                                                bool is_self_issued) {
@@ -13,7 +13,7 @@ index df6e9440e518f69e68d254cf0fb0091f8e880bbf..258be5302be2911fe5d2cacd587e8791
    // Trust settings may be scoped to a single application
    // skip as this is not supported
    if (CFDictionaryContainsKey(trust_dict, kSecTrustSettingsApplication)) {
-@@ -389,6 +391,7 @@ TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
+@@ -404,6 +406,7 @@ TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
                 ? TrustStatus::TRUSTED
                 : TrustStatus::UNSPECIFIED;
    }
@@ -21,7 +21,7 @@ index df6e9440e518f69e68d254cf0fb0091f8e880bbf..258be5302be2911fe5d2cacd587e8791
  
    return TrustStatus::UNSPECIFIED;
  }
-@@ -451,6 +454,8 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
+@@ -466,6 +469,8 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
    bool trust_evaluated = false;
    bool is_self_issued = isSelfIssued(cert);
  
@@ -30,7 +30,7 @@ index df6e9440e518f69e68d254cf0fb0091f8e880bbf..258be5302be2911fe5d2cacd587e8791
    // Evaluate user trust domain, then admin. User settings can override
    // admin (and both override the system domain, but we don't check that).
    for (const auto& trust_domain :
-@@ -489,6 +494,14 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
+@@ -504,6 +509,14 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
        CFRelease(trust_settings);
      }
    }
