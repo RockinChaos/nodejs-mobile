@@ -1,7 +1,7 @@
 Source: nodejs-mobile/nodejs-mobile@38bcb111d024fd1feaa059947d074e6848415c7e
 
 diff --git a/src/node_metadata.cc b/src/node_metadata.cc
-index 1458bf48d6b7a3d10399c978aa239c10adedfba4..8da97400ae6178c2b952557d4deddec1185370c8 100644
+index e63e7810bfeda27968b752a1513104245a02cf13..317677862f7263ec47f99d3167077406d5c1f447 100644
 --- a/src/node_metadata.cc
 +++ b/src/node_metadata.cc
 @@ -48,6 +48,10 @@

@@ -1,10 +1,10 @@
 Source: nodejs-mobile/nodejs-mobile@e9caac37b11cd54634013803c8cafe3cc9038f16
 
 diff --git a/src/node_env_var.cc b/src/node_env_var.cc
-index 5550a4bee3ce9ec8759d216335a9b2b96e20c96e..3acced17462a968f175e14c7fd648a0626ace0aa 100644
+index dcf9a04a6fd9f02db4864556a5cee778596ca74e..fabc9005f7248d7ef46fd63be5e4f4e6ea5201ff 100644
 --- a/src/node_env_var.cc
 +++ b/src/node_env_var.cc
-@@ -234,8 +234,15 @@ std::shared_ptr<KVStore> KVStore::Clone(Isolate* isolate) const {
+@@ -294,8 +294,15 @@ std::shared_ptr<KVStore> KVStore::Clone(Isolate* isolate) const {
        return nullptr;
      }
      CHECK(key->IsString());

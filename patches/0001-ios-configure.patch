@@ -2,10 +2,10 @@ Source: nodejs-mobile/nodejs-mobile@38bcb111d024fd1feaa059947d074e6848415c7e
 Source: nodejs-mobile/nodejs-mobile@7e9640139ac7e3eb92dd4cd60a731b428d531bd7
 
 diff --git a/configure.py b/configure.py
-index b826e24e3f474f4ec89bafd0a6db3081fadfbef8..65e3255d10cfc614162484b68c5a0bfc8f097cc7 100755
+index 99baeebe5d446b1bc195c0e3e30b75f8484a99c8..bf11f1b4f4a76e8bd8728558b6d3475482262a52 100755
 --- a/configure.py
 +++ b/configure.py
-@@ -1119,6 +1119,11 @@ parser.add_argument('-C',
+@@ -1120,6 +1120,11 @@ parser.add_argument('-C',
      default=None,
      help=argparse.SUPPRESS)
  
@@ -17,7 +17,7 @@ index b826e24e3f474f4ec89bafd0a6db3081fadfbef8..65e3255d10cfc614162484b68c5a0bfc
  parser.add_argument('--clang-cl',
      action='store',
      dest='clang_cl',
-@@ -1628,6 +1633,9 @@ def configure_node_cctest_sources(o):
+@@ -1629,6 +1634,9 @@ def configure_node_cctest_sources(o):
      SearchFiles('test/cctest', 'h')
  
  def configure_node(o):

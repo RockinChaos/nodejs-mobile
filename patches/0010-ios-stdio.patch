@@ -1,7 +1,7 @@
 Source: nodejs-mobile/nodejs-mobile@70ae14a400db9d70c9e873087359f67456651b9c
 
 diff --git a/src/node.cc b/src/node.cc
-index 92c5fd8cb66f063e7cb4084b98500f28c60ec29a..5bd029b5a241582d5e48d4805a9b3d049f96cf52 100644
+index 0fe98bee6226ca30c226fbfff2bca060827ec0b7..6a8ea9633b721b9e64cab97ffc36fc7db6215c84 100644
 --- a/src/node.cc
 +++ b/src/node.cc
 @@ -698,6 +698,8 @@ void ResetStdio() {
