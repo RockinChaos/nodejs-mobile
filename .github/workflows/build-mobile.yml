@@ -372,9 +372,12 @@ jobs:
           boundary = re.compile(rf'^#{{1,{level}}}[ \t]+', re.M).search(upstream, heading.end() if heading else 0)
           if boundary:
               upstream = upstream[:boundary.start()].rstrip()
+          # Docs and test commits are not relevant to the mobile packages.
+          skipped = re.compile(r'^\* .*?\] - (?:\*\*\([^)]*\)\*\* )*\*\*(?:doc|test|test\\?_runner)\*\*:')
+          upstream = '\n'.join(line for line in upstream.splitlines() if not skipped.match(line)).strip()
           upstream = upstream or 'No notable upstream changes listed for this release.'
           upstream = upstream.replace('\u2013', '-').replace('\u2014', '-')
-          upstream += f'\n\n[Upstream source](https://github.com/nodejs/node/blob/{source["commit"]}/{changelog}#{version}).'
+          upstream_url = f'https://github.com/nodejs/node/blob/{source["commit"]}/{changelog}#{version}'
           introduction = '''This release contains the builds for:
 
           * Android
@@ -388,8 +391,8 @@ jobs:
 
           The packages also include the node header files from this repo.'''
           (release / 'notes.md').write_text(
-              introduction + '\n\n#### Source Changes\n\n' + changes + '\n\n#### Upstream Changes\n\n'
-              + upstream + '\n\nVersions:\n```json\n' + versions + '\n```\n', encoding='utf-8')
+              introduction + '\n\n#### Source Changes\n\n' + changes
+              + f'\n\n#### [Upstream Changes]({upstream_url})\n\n' + upstream + '\n\nVersions:\n```json\n' + versions + '\n```\n', encoding='utf-8')
           PY
       - name: Recheck release status
         id: release
