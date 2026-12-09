@@ -3,7 +3,7 @@ header = ""
 body = '''
 {% for group in commits | commit_groups(groups=commit_parsers_groups) -%}
 {% for commit in group.commits -%}
-- {{ commit.message | split(pat="\n") | first }} ({{ commit.id | truncate(length=7, end="") }})
+- [{{ commit.id | truncate(length=7, end="") }}] - {{ commit.message | split(pat="\n") | first }}
 {% endfor -%}
 {% endfor -%}
 '''
@@ -18,9 +18,10 @@ commit_parsers = [
   { message = "^fix", group = "fix" },
   { message = "^perf", group = "perf" },
   { message = "^refactor", group = "refactor" },
-  { message = "^doc", group = "docs" },
+  { message = "^docs?\\b", skip = true },
+  { message = "^tests?\\b", skip = true },
+  { message = "^ci\\b", skip = true },
   { message = "^build", group = "build" },
-  { message = "^ci", group = "ci" },
   { message = "^chore", group = "chore" },
   { message = "^revert", group = "revert" },
   { message = ".*", group = "other" },
