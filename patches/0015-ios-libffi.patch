@@ -1,38 +1,38 @@
 diff --git a/deps/libffi/generate-headers.py b/deps/libffi/generate-headers.py
-index fb58edf17b6698a09b40c86c5c6571eaa10cc629..9cd571b19d183efdc09456d6e03b191f3f8ace39 100644
+index 9a4bbc0a70a962a49a1f993c04895a6071c2324d..719de17b0b8f8e4773fdd8c02f9576948c0c6b57 100644
 --- a/deps/libffi/generate-headers.py
 +++ b/deps/libffi/generate-headers.py
 @@ -70,7 +70,7 @@ def has_long_double(os_name, target_arch):
      if os_name == 'win':
          return '0'
-
+ 
 -    if os_name == 'mac' and target_arch == 'arm64':
 +    if os_name in ('ios', 'mac') and target_arch == 'arm64':
          return '0'
-
+ 
      if target_arch == 'arm':
 @@ -81,7 +81,7 @@ def has_long_double(os_name, target_arch):
-
+ 
  def uses_exec_trampoline_table(os_name, target_arch):
      target_arch = normalize_arch(target_arch)
 -    return os_name == 'mac' and target_arch in ('arm', 'arm64')
 +    return os_name in ('ios', 'mac') and target_arch in ('arm', 'arm64')
-
-
+ 
+ 
  def render_ffi_header(base_dir, os_name, target_arch, target):
 @@ -131,7 +131,7 @@ def render_fficonfig(os_name, target_arch):
-
+ 
      if uses_exec_trampoline_table(os_name, target_arch):
          lines.append('#define FFI_EXEC_TRAMPOLINE_TABLE 1')
 -    elif os_name in ('freebsd', 'mac', 'openbsd'):
 +    elif os_name in ('android', 'freebsd', 'ios', 'mac', 'openbsd'):
          lines.append('#define FFI_MMAP_EXEC_WRIT 1')
-
+ 
      if os_name != 'win':
 @@ -149,7 +149,7 @@ def render_fficonfig(os_name, target_arch):
              '#define HAVE_MMAP_DEV_ZERO 1',
          ])
-
+ 
 -    if os_name == 'mac' and target_arch == 'arm64':
 +    if os_name in ('ios', 'mac') and target_arch == 'arm64':
          lines.extend([

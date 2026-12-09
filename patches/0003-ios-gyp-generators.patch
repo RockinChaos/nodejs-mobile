@@ -184,7 +184,7 @@ index c47050a5228598a4bbedc99b6ed7eb7fc006a4c5..75332ad9adaf6c6a5d6c20cf78eddc97
  
          writer = MakefileWriter(generator_flags, flavor)
 diff --git a/tools/gyp/pylib/gyp/generator/ninja.py b/tools/gyp/pylib/gyp/generator/ninja.py
-index 49ce563ea7a4bc75599610d06682161f9e884629..8ed7cf3eabb0b2085ccd7c7d2eda55b0a6d72c4e 100644
+index 49ce563ea7a4bc75599610d06682161f9e884629..bdf55d734fb2913c758af3a6506a1b4076cbbc17 100644
 --- a/tools/gyp/pylib/gyp/generator/ninja.py
 +++ b/tools/gyp/pylib/gyp/generator/ninja.py
 @@ -301,7 +301,8 @@ class NinjaWriter:

@@ -8,7 +8,7 @@ index ecd325186ac7932d95ca7407366483be20146f29..d1077b69a9b2a1efbff1a4228b1f1046
 @@ -1304,6 +1304,11 @@ parser.add_argument('-C',
      default=None,
      help=argparse.SUPPRESS)
-
+ 
 +parser.add_argument('--ios-simulator',
 +    action='store_true',
 +    dest='ios_simulator',
@@ -19,7 +19,7 @@ index ecd325186ac7932d95ca7407366483be20146f29..d1077b69a9b2a1efbff1a4228b1f1046
      dest='clang_cl',
 @@ -1950,6 +1955,9 @@ def configure_node_cctest_sources(o):
      SearchFiles('test/cctest', 'h')
-
+ 
  def configure_node(o):
 +  if options.dest_os == 'ios':
 +    o['variables']['OS'] = 'ios'
@@ -30,7 +30,7 @@ index ecd325186ac7932d95ca7407366483be20146f29..d1077b69a9b2a1efbff1a4228b1f1046
 @@ -1995,6 +2003,17 @@ def configure_node(o):
    if flavor == 'mac' and target_arch == 'x64':
      o['variables']['cargo_rust_target'] = 'x86_64-apple-darwin'
-
+ 
 +  if flavor == 'android':
 +    o['variables']['cargo_rust_target'] = {
 +      'arm': 'armv7-linux-androideabi',

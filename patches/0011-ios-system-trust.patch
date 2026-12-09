@@ -1,10 +1,10 @@
 Source: nodejs-mobile/nodejs-mobile@b462916d69de0ac20c369ec569d1982ca212159f
 
 diff --git a/src/crypto/crypto_context.cc b/src/crypto/crypto_context.cc
-index 9c8fb8b71286c1918a3c0db3f7cef4418e091c6f..22d3ac3c14dffb1cc2dddc454310ffab92053498 100644
+index b4a8a049751e5b30b302cea1d0cf1798a63def95..b51b75661899af1cd21bece3aeeb1d31ae6bb596 100644
 --- a/src/crypto/crypto_context.cc
 +++ b/src/crypto/crypto_context.cc
-@@ -319,6 +319,7 @@ bool isSelfIssued(X509* cert) {
+@@ -334,6 +334,7 @@ bool isSelfIssued(X509* cert) {
  // See https://chromium.googlesource.com/chromium/src/+/HEAD/LICENSE for
  // details.
  #ifdef __APPLE__
@@ -12,23 +12,23 @@ index 9c8fb8b71286c1918a3c0db3f7cef4418e091c6f..22d3ac3c14dffb1cc2dddc454310ffab
  TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
                                                bool is_self_issued) {
    // Trust settings may be scoped to a single application
-@@ -437,6 +438,7 @@ TrustStatus IsTrustSettingsTrustedForPolicy(CFArrayRef trust_settings,
+@@ -452,6 +453,7 @@ TrustStatus IsTrustSettingsTrustedForPolicy(CFArrayRef trust_settings,
    }
    return TrustStatus::UNSPECIFIED;
  }
 +#endif  // TARGET_OS_OSX
-
+ 
  bool IsCertificateTrustValid(SecCertificateRef ref) {
    SecTrustRef sec_trust = nullptr;
-@@ -478,6 +480,7 @@ bool IsCertificateTrustValid(SecCertificateRef ref) {
+@@ -493,6 +495,7 @@ bool IsCertificateTrustValid(SecCertificateRef ref) {
  }
-
+ 
  bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
 +#if TARGET_OS_OSX
    OSStatus err;
-
+ 
    bool trust_evaluated = false;
-@@ -522,6 +525,9 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
+@@ -537,6 +540,9 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
      }
    }
    return false;
@@ -36,5 +36,5 @@ index 9c8fb8b71286c1918a3c0db3f7cef4418e091c6f..22d3ac3c14dffb1cc2dddc454310ffab
 +  return IsCertificateTrustValid(ref);
 +#endif
  }
-
+ 
  // Checks if a certificate has expired.
