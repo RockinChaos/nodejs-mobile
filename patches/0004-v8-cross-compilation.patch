@@ -6,10 +6,10 @@ Source: nodejs/node@1280f5a512d08fc0db9cbe3b3fd858aa89d9db5b
 Source: nodejs-mobile/nodejs-mobile@88c3d79d7915aad1020f693241a1ba403b6b2ff8
 
 diff --git a/tools/v8_gypfiles/toolchain.gypi b/tools/v8_gypfiles/toolchain.gypi
-index 3676848df8a4c3c56d1e54e0ccc79f71243b2e13..61af0a4044134e03527e297012ce4cdc7057602b 100644
+index 54e8bfcd52a46493b720d52535784e0f546456a3..28dcbdbb4495b47bf94f4d8e7548e912422c4de1 100644
 --- a/tools/v8_gypfiles/toolchain.gypi
 +++ b/tools/v8_gypfiles/toolchain.gypi
-@@ -612,6 +612,20 @@
+@@ -619,6 +619,20 @@
            }],
          ],
        }],
@@ -31,10 +31,10 @@ index 3676848df8a4c3c56d1e54e0ccc79f71243b2e13..61af0a4044134e03527e297012ce4cdc
      'configurations': {
        'Debug': {
 diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a56566bcf224 100644
+index 824e0b31e404a049d0daff88b7aef919b863843a..e70e47995caf5112aadada8702f3dff014bb391a 100644
 --- a/tools/v8_gypfiles/v8.gyp
 +++ b/tools/v8_gypfiles/v8.gyp
-@@ -1270,7 +1270,7 @@
+@@ -1272,7 +1272,7 @@
            'conditions': [
              ['v8_enable_webassembly==1', {
                'conditions': [
@@ -43,7 +43,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
                    'sources': [
                      '<(V8_ROOT)/src/trap-handler/handler-inside-posix.cc',
                      '<(V8_ROOT)/src/trap-handler/handler-outside-posix.cc',
-@@ -1413,7 +1413,7 @@
+@@ -1415,7 +1415,7 @@
          # Platforms that don't have Compare-And-Swap (CAS) support need to link atomic library
          # to implement atomic memory access.
          # Clang needs it for some atomic operations (https://clang.llvm.org/docs/Toolchain.html#atomics-library).
@@ -52,7 +52,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
            'link_settings': {
              'libraries': ['-latomic', ],
            },
-@@ -1567,6 +1567,8 @@
+@@ -1569,6 +1569,8 @@
              '<(V8_ROOT)/src/base/platform/platform-posix.h',
              '<(V8_ROOT)/src/base/platform/platform-posix-time.cc',
              '<(V8_ROOT)/src/base/platform/platform-posix-time.h',
@@ -61,7 +61,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
            ],
            'link_settings': {
              'target_conditions': [
-@@ -1579,9 +1581,18 @@
+@@ -1581,9 +1583,18 @@
            },
            'target_conditions': [
              ['_toolset=="host"', {
@@ -83,7 +83,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
                ],
              }, {
                'sources': [
-@@ -2190,12 +2201,14 @@
+@@ -2192,12 +2203,14 @@
              ],
            }, { # 'OS!="win"'
              'conditions': [
@@ -100,7 +100,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
                  'sources': [
                    '<(V8_ROOT)/src/heap/base/asm/ia32/push_registers_asm.cc',
                  ],
-@@ -2413,6 +2426,46 @@
+@@ -2415,6 +2428,46 @@
        },
      },  # postmortem-metadata
  
@@ -147,7 +147,7 @@ index f654365ad2e6e4a91f64a580689f39ec33a25d73..7ee6a09188bf9894811faed9ef48a565
      {
        'target_name': 'v8_zlib',
        'type': 'static_library',
-@@ -2427,6 +2480,10 @@
+@@ -2429,6 +2482,10 @@
              }]
            ]
          }],

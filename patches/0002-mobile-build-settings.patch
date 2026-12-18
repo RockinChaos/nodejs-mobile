@@ -11,15 +11,15 @@ Source: nodejs-mobile/nodejs-mobile@255f34b13e03e36e91b8dbc879947db50d72027d
 Source: nodejs-mobile/nodejs-mobile@474a13a70da73d3e65bda17cd83cad7403e80ed4
 
 diff --git a/common.gypi b/common.gypi
-index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add012cc21b67 100644
+index 87281135b6ce929256ebe0977ec8504db1d5af33..d218403c29e96848f848f6d8d781e44af7222532 100644
 --- a/common.gypi
 +++ b/common.gypi
 @@ -50,7 +50,7 @@
  
      # Reset this number to 0 on major V8 upgrades.
      # Increment by one for each non-official patch applied to deps/v8.
--    'v8_embedder_string': '-node.58',
-+    'v8_embedder_string': '-node.58-mobile.0',
+-    'v8_embedder_string': '-node.59',
++    'v8_embedder_string': '-node.59-mobile.0',
  
      ##### V8 defaults for Node.js #####
  
@@ -41,7 +41,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
              # -fno-omit-frame-pointer is necessary for the --perf_basic_prof
              # flag to work correctly. perf(1) gets confused about JS stack
              # frames otherwise, even with --call-graph dwarf.
-@@ -342,7 +342,7 @@
+@@ -343,7 +343,7 @@
              ],
            },],
            ['OS == "android"', {
@@ -50,7 +50,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
              'ldflags': [ '-fPIC' ]
            }],
            ['clang==1', {
-@@ -471,6 +471,30 @@
+@@ -472,6 +472,30 @@
      'msvs_cygwin_shell': 0, # prevent actions from trying to use cygwin
  
      'conditions': [
@@ -81,7 +81,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
        [ 'configuring_node', {
          'msvs_configuration_attributes': {
            'OutputDirectory': '<(DEPTH)/out/$(Configuration)/',
-@@ -483,7 +507,7 @@
+@@ -484,7 +508,7 @@
        [ 'target_arch=="arm64"', {
          'msvs_configuration_platform': 'arm64',
        }],
@@ -90,7 +90,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
          'cflags+': [
            '-fno-omit-frame-pointer',
            '-fsanitize=address',
-@@ -493,7 +517,7 @@
+@@ -494,7 +518,7 @@
          'cflags!': [ '-fomit-frame-pointer' ],
          'ldflags': [ '-fsanitize=address' ],
        }],
@@ -99,7 +99,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -511,7 +535,7 @@
+@@ -512,7 +536,7 @@
            }],
          ],
        }],
@@ -108,7 +108,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
          'cflags+': [
            '-fno-omit-frame-pointer',
            '-fsanitize=undefined',
-@@ -520,7 +544,7 @@
+@@ -521,7 +545,7 @@
          'cflags!': [ '-fno-omit-frame-pointer' ],
          'ldflags': [ '-fsanitize=undefined' ],
        }],
@@ -117,7 +117,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -622,11 +646,13 @@
+@@ -623,11 +647,13 @@
            }],
            ['_toolset=="host"', {
              'conditions': [
@@ -133,7 +133,7 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
                  'cflags': [ '-m64' ],
                  'ldflags': [ '-m64' ],
                }],
-@@ -825,6 +851,96 @@
+@@ -826,6 +852,96 @@
            }],
          ],
        }],
@@ -231,10 +231,10 @@ index 71840b13acd3d8cf6bd55da5293bacd38ee4b36d..2d1e2eb749c8207cff03539af24add01
          'ldflags': [
            '-Wl,--export-dynamic',
 diff --git a/node.gyp b/node.gyp
-index 5334b8a746dad310e2db929bad24454dfb495db6..655375c1e4164983c981c4123b4053d4eaa25588 100644
+index 77fd3a15d710027cb7ee1631042e35c5a83fafaf..b4e998e6a395d21f6bace14bff13cacdbbd56313 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -1653,7 +1653,7 @@
+@@ -1682,7 +1682,7 @@
          [ 'node_shared_libuv=="false"', {
            'dependencies': [ 'deps/uv/uv.gyp:libuv#host' ],
          }],
@@ -244,7 +244,7 @@ index 5334b8a746dad310e2db929bad24454dfb495db6..655375c1e4164983c981c4123b4053d4
          }],
          [ 'debug_node=="true"', {
 diff --git a/node.gypi b/node.gypi
-index 3ca9d4633d0477aff41f70fd059c987a4c6ab619..0d2ea3ccd636b3a4f16334369c139843d5cf260d 100644
+index 78cc0a6e211467fe8a9abb9ecc28ebc1864f2abd..c6ace7ce96c703e551d9be0a6ff4d318acd69968 100644
 --- a/node.gypi
 +++ b/node.gypi
 @@ -285,6 +285,11 @@
@@ -259,7 +259,7 @@ index 3ca9d4633d0477aff41f70fd059c987a4c6ab619..0d2ea3ccd636b3a4f16334369c139843
      [ 'OS=="freebsd"', {
        'libraries': [
          '-lutil',
-@@ -363,7 +368,7 @@
+@@ -367,7 +372,7 @@
          ],
        },
      }],
@@ -268,7 +268,7 @@ index 3ca9d4633d0477aff41f70fd059c987a4c6ab619..0d2ea3ccd636b3a4f16334369c139843
        'cflags!': [ '-O3' ],
        'ldflags': [ '--coverage',
                     '-g',
-@@ -411,11 +416,15 @@
+@@ -415,11 +420,15 @@
            'defines': [ 'OPENSSL_API_COMPAT=0x10100000L', ],
            'dependencies': [
              './deps/openssl/openssl.gyp:openssl',
@@ -287,7 +287,7 @@ index 3ca9d4633d0477aff41f70fd059c987a4c6ab619..0d2ea3ccd636b3a4f16334369c139843
              # -force_load or --whole-archive are not applicable for
              # the static library
              [ 'force_load=="true"', {
-@@ -489,5 +498,10 @@
+@@ -493,5 +502,10 @@
          }],
        ],
      }],
