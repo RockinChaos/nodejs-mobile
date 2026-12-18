@@ -1,0 +1,36 @@
+diff --git a/src/json_utils.h b/src/json_utils.h
+index 6d220b4c858875e1fd9605a1b79a6c545c73d7b8..907f59d5a10db23cc25912b3339e2db0198954ed 100644
+--- a/src/json_utils.h
++++ b/src/json_utils.h
+@@ -8,6 +8,10 @@
+ #include <charconv>
+ #include <limits>
+ #include <ostream>
++#if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) && \
++    __ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ < 160300
++#include <sstream>
++#endif
+ #include <string>
+ #include <string_view>
+ 
+@@ -165,11 +169,20 @@ class JSONWriter {
+       char buffer[128];
+       std::to_chars_result result;
+       if constexpr (std::is_floating_point_v<T>) {
++#if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) && \
++    __ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ < 160300
++        // iOS provides floating-point std::to_chars only from 16.3 onward.
++        std::ostringstream stream;
++        stream << number;
++        write(stream.str());
++        return;
++#else
+         result = std::to_chars(buffer,
+                                buffer + sizeof(buffer),
+                                number,
+                                std::chars_format::general,
+                                6);
++#endif
+       } else {
+         result = std::to_chars(buffer, buffer + sizeof(buffer), number);
+       }

@@ -14,3 +14,4 @@
 0014-worker-environment.patch
 0015-ios-libffi.patch
 0017-simdutf-host-atomics.patch
+0018-ios-json-to-chars.patch
